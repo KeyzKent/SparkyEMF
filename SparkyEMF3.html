@@ -1,0 +1,298 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Encodex / Material Forge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#eef0f3;font:14px Arial,sans-serif;--line:#34373c;--hot:#ff8951;accent-color:var(--hot)}header,form,.row,.bar{display:flex;align-items:center;gap:8px}header,.bar{justify-content:space-between}header{padding:17px 2%;border-bottom:1px solid var(--line)}strong{letter-spacing:2px}strong b,.hot,output{color:var(--hot)}strong b{font-size:23px;vertical-align:middle}small,p,label,summary{color:#aeb5bf;line-height:1.5}button,select,input,textarea{font:inherit;color:inherit;background:#24282e;border:1px solid #393d43;border-radius:7px;padding:10px;min-width:0}button,summary,select{cursor:pointer}button:hover,button.active{background:#393332;border-color:var(--hot)}.primary{background:var(--hot);color:#1b1411;font-weight:bold;border-color:transparent}.primary:hover{background:#ffae75}form{margin:16px 2%}form input{flex:1;background:#191c21;padding:14px}main{display:grid;grid-template-columns:216px minmax(0,1fr) 238px;margin:0 2% 25px;gap:12px}aside,section{background:#191c20;border:1px solid var(--line);border-radius:12px;overflow:hidden}aside{padding:15px}h3,.mono,output{font:11px monospace;letter-spacing:1.3px;text-transform:uppercase}h3{color:#ccd0d7;margin:5px 0 14px}hr{border:none;border-top:1px solid var(--line);margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{font-size:12px;padding:8px 2px}.glyph{display:block;font:25px Arial;margin-bottom:4px;color:#d7dbe2}.bar{padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.bar button,header button{font-size:12px;padding:7px 10px}.surface{display:grid;place-items:center;background:radial-gradient(#343841 1px,transparent 1px) center/18px 18px,radial-gradient(ellipse,#222730,#101216 75%);position:relative}.stage{width:min(100%,max(360px,52vh));aspect-ratio:6/5;position:relative;touch-action:none;user-select:none}#view{cursor:grab}#view:active{cursor:grabbing}#lower{margin-top:12px}#cut{width:min(100%,255px);cursor:none}#spark{position:absolute;pointer-events:none;display:none;transform:translate(-50%,-50%);color:#fff6ce;text-shadow:0 0 4px white,0 0 9px orange,0 0 15px red;font-size:32px}#cut:hover #spark{display:block}.ember{position:absolute;background:#ffca62;width:2px;height:7px;pointer-events:none}.foot{padding:10px 14px;border-top:1px solid var(--line);color:#a7afbb;font:11px monospace}.wide,aside select,textarea,input[type=range]{width:100%;margin:4px 0}label{display:block;font-size:12px;margin-top:9px}output{float:right}input[type=range]{padding:0}textarea{font:11px/1.55 monospace;background:#101216;resize:vertical}#layers{max-height:175px;overflow:auto}#layers button{text-align:left;font-size:12px;text-transform:capitalize}#layers i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px}#msg{color:#eeb28e}details{margin:10px 0;font-size:12px}.row{flex-wrap:wrap}#brush{width:86px}#color{width:100%;height:34px;padding:3px}
+@media(max-width:950px){main{grid-template-columns:165px minmax(0,1fr) 182px}aside{padding:9px}header small{display:none}}@media(max-width:730px){main{display:flex;flex-direction:column}article{order:-1}.grid{grid-template-columns:repeat(4,1fr)}header,form{flex-wrap:wrap}form input{flex-basis:100%}.stage{max-width:100%}}
+.standard #cut{cursor:crosshair}#torch{display:none;position:fixed;pointer-events:none;z-index:2147483647;left:-10px;top:-11px;width:64px;height:72px;filter:drop-shadow(0 1px 1px #0009);will-change:transform}html.aim,html.aim *{cursor:none!important}html.aim #torch{display:block}#spark{display:none!important}#flare{transform-origin:10px 11px;filter:drop-shadow(0 0 3px #ff8822)}#io{margin-top:12px;padding:15px}#io select{width:auto;max-width:100%}#io small{display:block;margin:8px 0}#io button{font-size:12px}#report{color:#ffbc8a;overflow-wrap:anywhere}#io textarea{min-height:88px}#io .bar{padding:0 0 8px}#io summary{margin-top:10px}#lab{width:min(1120px,96vw);max-height:92vh;background:#191c20;color:white;border:1px solid #474e59;border-radius:14px;padding:0}#lab::backdrop{background:#06080bdb}.bench{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:22px;padding:20px}.bench select,.bench input{width:100%;display:block;margin-top:4px}.bench .grid{grid-template-columns:1fr 1fr}#lab canvas{width:100%;background:radial-gradient(#303945 1px,transparent 1px) center/14px 14px,#101317;border-radius:10px}#lab .row{justify-content:space-between;font-size:12px;margin:10px 0}#lab a{color:#86d9e9;display:block;margin:7px 0}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}#metrics b{font:18px monospace;display:block;color:#65e6c3}#review{line-height:1.5;font-size:14px}#labStatus{color:#ffb788}#lab .bar{position:sticky;top:0;background:#191c20;z-index:1}@media(max-width:820px){.bench{grid-template-columns:1fr}}</style>
+<header><div><strong><b>◈</b> ENCODEX</strong>　<small>Material Forge III　/　HTML + CSS</small></div><div class=row><button class=primary id=launch>◈ Material Lab</button><button id=toggleTorch aria-pressed=true>Spark pointer · on</button><button id=undo>↶ Undo</button><button id=openFile>Open material</button><input hidden type=file id=file><button id=save>Save .material</button><button class=primary id=export>↓ Export HTML</button></div></header>
+<form id=form><input type=search aria-label="Describe an object" id=q value="Copper turbine, radial array of 18 blades, rotate(24deg)" placeholder="Describe geometry or paste a URL-encoded prompt"><button class=primary>✦ Generate</button><button type=button id=random>⚄ Remix</button></form>
+<main><aside><h3>01　Geometry</h3><div class=grid id=library></div><hr><div class=bar style="padding:0;border:0"><h3>Layers</h3><output id=count></output></div><div id=layers></div><button class="wide primary" id=mold>Mold together</button><small>Move all layers as one. Select a layer to edit its finish.</small><div class=row><button id=copy>Clone</button><button id=del>Delete</button></div><hr><h3>Prompt guide</h3><small>Combine a shape, surface and layout. Try a preset below.</small><div id=examples></div><details><summary>Syntax & mathematics</summary><p>Try hammer, drill or wrench. Use loop(12), array[8], grid, radial, spiral, Fibonacci, sine, cos or random. Add size=90, radius=140, rotate(30deg), scale(1.2), #ff9922 or a color name. Counts span 1–64. Separate objects with +. Generate replaces the scene. Remix varies its parameters.</p></details></aside>
+<article><section><div class=bar><span class=mono><span class=hot>●</span>　Object viewport</span><div class=row><button id=center>Center</button><button id=clear>Clear</button></div></div><div class=surface><div id=view class=stage></div></div><div class="bar foot"><span id=msg role=status></span><span>600 × 500　/　Drag to move</span></div></section>
+<section id=lower><div class=bar><span class=mono><span class=hot>✴</span>　Spark cutter</span><div class=row><small>Kerf</small><input id=brush type=range min=3 max=80 value=16 aria-label="Cut width"><output id=widthOut>16</output><button id=heal>Restore cuts</button></div></div><div class=surface><div id=cut class=stage></div></div><div class=foot>Drag the spark across the lower preview to cut the entire composition.</div></section><section id=io><div class=bar><span class=mono><span class=hot>↕</span>　Shape file I/O</span><button id=example>Load example</button></div>
+<small>Import a recipe or map any file’s bytes to geometry. Files stay on this device.</small>
+<div class=row><select id=mode aria-label="Input format"><option value=auto>Auto detect</option><option value=url>URL encoded</option><option value=b64>Base64</option><option value=text>Text / JSON</option><option value=bytes>File bytes</option></select><button id=choose>↑ Import file</button><input type=file hidden id=inputFile><button id=fromWire>Use encoded text</button></div>
+<textarea id=recipe spellcheck=false aria-label="Shape recipe" placeholder="Paste JSON, URL parameters, Base64 or a description"></textarea>
+<div class=row><button class=primary id=build>Generate layers</button><button id=append>Add to scene</button><button id=mapData>Map text to shapes</button></div>
+<small id=report role=status>Ready · up to 128 editable elements</small>
+<div class=row><select id=outType aria-label="Scene output encoding"><option>JSON</option><option>URL encoded</option><option>Base64</option></select><button id=output>↓ Export scene + run</button></div>
+<details><summary>File formats and variables</summary><p>Try shape=star&amp;count=12&amp;layout=radial&amp;color=%23ff8855. Use a JSON array to mix elements. Set type, count, layout, radius, size, x, y, angle, color, finish and opacity. Layouts include grid, radial, sine, spiral and Fibonacci. Use .b64 for automatic Base64 detection. Byte mapping uses file content to select shapes, colors, sizes, rotation and positions. Exported scenes preserve layers and cuts. Adding a scene imports only its layers.</p></details></section></article>
+<aside><h3>02　Inspector</h3><select id=finish aria-label=Material></select><label>Tint<input type=color id=color></label><div id=props></div><hr><h3>Internet encoding</h3><select id=encoding aria-label=Encoding><option>URL / UTF-8</option><option>Base64 / UTF-8</option></select><textarea id=wire rows=3 aria-label="Encoded description"></textarea><div class=row><button id=encode>Encode</button><button id=decode>Decode</button></div><hr><h3>Generated source</h3><textarea id=source readonly rows=8 aria-label="HTML and CSS source"></textarea><button class=wide id=css>↓ Download CSS</button><small>Pair the stylesheet with the exported .forge markup. Material files retain editable layers and cuts.</small></aside></main><svg id="torch" viewBox="0 0 64 72" aria-hidden="true">
+<defs><linearGradient id="steel"><stop stop-color="#48505d"/><stop offset=".28" stop-color="#f4f6ff"/><stop offset=".6" stop-color="#838c99"/><stop offset="1" stop-color="#292e38"/></linearGradient></defs>
+<g stroke="#121621" stroke-width="1.6" stroke-linejoin="round" fill="url(#steel)">
+<path d="M10 11L26 7 25 13Q47 3 49 30L42 32Q40 16 25 21L26 25Z"/>
+<path d="M32 37Q42 27 56 32L59 56Q48 65 38 65Z"/>
+<path d="M32 37Q44 26 56 32Q49 37 32 37Z" fill="#ffac60"/>
+<path d="M38 65Q47 51 59 56Q53 64 38 65Z" fill="#292e38"/>
+<path d="M35 43L56 38M36 47L57 42" stroke="#363c45"/></g>
+<g id="flare" stroke="#ffac59" stroke-width="1.8" stroke-linecap="round"><path d="M2 5L7 9M10 2V7M17 3L13 8M4 18L8 13M11 20L10 14M15 17L12 13"/><circle cx="10" cy="11" r="2" fill="white"/></g></svg><dialog id=lab aria-label="Physical materials simulator"><div class=bar><strong><b>◈</b> MATERIAL LAB</strong><button id=exitLab>Back to Forge ×</button></div>
+<div class=bench><div>
+<h3>01　Physical inputs</h3>
+<label>Use case preset<select id=purpose><option>Soft grip on a housing</option><option>Metal panel with trim</option><option>Removable liner</option></select></label>
+<label>Base A<select id=baseMat></select></label><label>Face B<select id=faceMat></select></label>
+<label>Joining method<select id=method><option>Overmold / insert mold</option><option>Adhesive</option><option>Mechanical capture</option></select></label>
+<label>Face geometry<select id=boundary></select></label>
+<div class=grid><label>Base mm<input type=number id=depthA min=0.1 max=100 step=.1 value=3></label><label>Face mm<input type=number id=depthB min=.1 max=100 step=.1 value=1.5></label></div>
+<label>Full canvas width in mm<input type=number id=spanMM min=1 max=10000 value=150></label>
+<label>Face shift X in mm<input type=number id=offsetMM min=-10000 max=10000 step=.1 value=0></label>
+<button class="wide primary" id=runLab>Run simulation</button><button class=wide id=gripSample>Load grip example</button><small>Replaces the scene. Use Undo in Forge to return.</small>
+</div><div><h3>02　Contact map　/　Top view</h3><canvas width=600 height=500 id=mapLab></canvas>
+<div class=row><span style="color:#7eabef">■ Base only</span><span style="color:#ff9665">■ Face only</span><span style="color:#65e6c3">■ Contact</span></div>
+<div id=metrics></div><div class=row><select id=labFormat aria-label="Run format"><option>JSON</option><option>URL encoded</option><option>Base64</option></select><button id=labSave>↓ Save run</button><button id=labLoad>↑ Open run</button><input type=file hidden id=labFile></div><details><summary>Encoded input / output</summary><textarea id=exchange rows=4 placeholder="Paste a scene or shape recipe"></textarea><div class=row><button id=writeCode>Encode run</button><button id=readCode>Load & simulate</button></div></details><small id=labStatus role=status></small>
+</div><div><h3>03　Assembly review</h3><div id=review aria-live=polite></div><details open><summary>Model limits</summary><p>Flat solids with uniform thickness. The 600 × 500 pixel map merges overlapping shapes within each part. Cuts pass through both before shifting. The shift moves the complete face even beyond the preview. Colors and opacity have no physical effect.</p><p>Mass = area × thickness × density ÷ 1,000 with mm and g/cm³. Excludes glue and hardware. No prediction of flow, shrinkage, joint strength or service life. Test actual grades and tool geometry.</p></details>
+<details><summary>Reference data & demonstrations</summary>
+<p>Representative densities only. Match supplier grades before fabrication.</p>
+<a href="https://matweb.com/search/datasheet.aspx?MatGUID=8689b9f4ad0147acadccdd055b31c2b9&ckck=1">ABS · Terluran GP-25</a>
+<a href="https://www.matweb.com/search/datasheet.aspx?matguid=53c70efa6b5143a5b604e9e5b293dc40&n=1">TPE · Dryflex CS 50A001N</a>
+<a href="https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061A">Aluminum · 6061A</a>
+<a href="https://apm.matweb.com/search/datasheet.aspx?MatGUID=a5cee2df56724dddb4328484c590d4d8&ckck=1">HDPE · Hypel PEHD20/.953</a>
+<a href="https://www.protolabs.com/resources/design-tips/designing-for-overmolding/">Protolabs · Mechanical interlocks</a>
+<a href="https://www.3m.com/3M/en_US/bonding-and-assembly-us/applications/material-bonding/lse-plastics/">3M · Low surface energy plastics</a>
+<a href="https://www.youtube.com/watch?v=NoV0RbXnCbI">YouTube · TPE over a nylon handle</a>
+<a href="https://www.youtube.com/watch?v=sBEzE4PCmqM">YouTube · Injection molding basics</a>
+</details></div></div></dialog><script>
+const $=id=>document.getElementById(id),on=(id,f)=>$(id).onclick=f,types='circle square triangle hexagon star ring blade diamond'.split(' '),finishes=['Metal','Glass','Matte','Neon'],colors={copper:'#dd703d',gold:'#e9ab39',silver:'#aab7c6',onyx:'#454855',blue:'#3982ee',red:'#ec4143',green:'#3eca87',purple:'#9556ef',violet:'#a575fa',cyan:'#36d5df',white:'#eeeeee',black:'#232329',orange:'#ff7839',pink:'#ee699e',yellow:'#ffdd39',teal:'#17a19b'},props={x:[0,600],y:[0,500],size:[10,450],angle:[-360,360],opacity:[5,100]},clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),pick=a=>a[Math.floor(Math.random()*a.length)],defaults=(type='circle',color=colors.copper)=>({type,color,finish:'Metal',x:300,y:250,size:160,angle:0,opacity:100})
+let items=[],cuts=[],selected=-1,fused=false,historyStack=[],drag,stroke,cssText,markup
+function state(){return JSON.stringify({version:1,items,cuts,selected,fused})}
+function remember(){historyStack.push(state());if(historyStack.length>40)historyStack.shift()}
+function restore(s){({items,cuts,selected,fused}=s);render()}
+function say(s){$('msg').textContent=s}
+function parse(t,mix){
+t=t.toLowerCase().replace(/\b0x([\da-f]{6})\b/g,'#$1')
+if(/\b(hammer|drill|wrench|tool)\b/.test(t)){
+let name=t.match(/hammer|drill|wrench/)?.[0]||pick(['hammer','drill','wrench']),tone=colors[Object.keys(colors).find(k=>t.includes(k))]||pick(Object.values(colors)),out=[],rotation=mix?pick([-45,-20,15,45]):Number(t.match(/rotate\D*?(-?\d+)/)?.[1]||0)%360,rad=rotation*Math.PI/180
+function part(type,x,y,size,color=tone,angle=0){out.push({...defaults(type,color),x:Math.round(300+x*Math.cos(rad)-y*Math.sin(rad)),y:Math.round(250+x*Math.sin(rad)+y*Math.cos(rad)),size,angle:(angle+rotation)%360})}
+let grip=mix?pick([36,42,48]):42
+for(let y=-80;y<=126;y+=14)part('square',0,y,grip,y>30?colors.onyx:tone)
+if(name==='hammer'){for(let x=-76;x<=76;x+=19)part('square',x,-110,75);part('square',-90,-110,86,colors.silver)}
+if(name==='wrench'){part('ring',0,-133,145);part('ring',0,167,85)}
+if(name==='drill'){for(let x=-80;x<=60;x+=20)part('square',x,-86,96);part('hexagon',97,-86,73,colors.onyx);for(let x=135;x<=204;x+=7)part('square',x,-86,16,colors.silver,45);part('square',0,129,78)}
+return out}
+let rotor=/turbine|rotor|fan/.test(t),type=types.find(k=>t.includes(k))||(/sphere|ball|disc/.test(t)?'circle':/cube|box|rect/.test(t)?'square':/polygon/.test(t)?'hexagon':rotor?'blade':pick(types)),color=t.match(/#[a-f0-9]{6}/)?.[0]||colors[Object.keys(colors).find(k=>t.includes(k))]||pick(Object.values(colors)),finish=finishes.find(k=>t.includes(k.toLowerCase()))||'Metal'
+let layout=t.match(/grid|spiral|fibonacci|sin(?:e)?|cos|random|radial/)?.[0],clean=t.replace(/#[a-f0-9]{6}|(?:size|radius|scale|rotate|angle)[ (=:-]*[\d.]+/g,''),n=clamp(+(clean.match(/\b\d+\b/)?.[0]||(layout||rotor||/loop|array/.test(t)?16:1)),1,64)
+let num=(k,d)=>Number(t.match(new RegExp(k+'[ (= :]*(-?[0-9.]+)'))?.[1]??d)||0,r=clamp(num('radius',rotor?112:150),0,220),a=num('rotate',num('angle',0)),w=Math.ceil(Math.sqrt(n)),size=num('size',n===1?280:rotor?175:layout==='grid'?390/w:Math.min(115,850/n))*num('scale',1)
+if(mix){r*=.65+Math.random()*.55;a+=Math.random()*120;size*=.65+Math.random()*.7;finish=pick(finishes);if(n>1)n=clamp(n+pick([-4,-2,2,4]),2,64)}
+let out=[]
+for(let i=0;i<n;i++){
+let u=i/Math.max(n-1,1),theta=2*Math.PI*i/n,x=0,y=0,angle=a
+if(n>1){
+if(layout==='grid'){x=(i%w-(w-1)/2)*430/w;y=(Math.floor(i/w)-(Math.ceil(n/w)-1)/2)*430/w}
+else if(layout==='random'){x=Math.random()*400-200;y=Math.random()*340-170;angle+=Math.random()*180}
+else if(/^(sin|cos)/.test(layout)){x=440*u-220;y=r*Math[layout.slice(0,3)](u*Math.PI*2)}
+else{let d=r;if(layout==='spiral'){theta*=3;d*=u}if(layout==='fibonacci'){theta=i*Math.PI*(3-Math.sqrt(5));d*=Math.sqrt(u)}x=d*Math.cos(theta);y=d*Math.sin(theta);angle+=theta*180/Math.PI}}
+out.push({...defaults(type,color),finish,x:Math.round(300+x),y:Math.round(250+y),angle:Math.round(angle%360),size:clamp(Math.round(size),10,450)})}
+if(rotor)out.push({...defaults('circle',colors.onyx),size:119},{...defaults('ring',color),size:109},{...defaults('hexagon',color),size:68},{...defaults('circle',colors.onyx),size:33})
+return out}
+function generate(mix=false){let t=$('q').value.trim();if(!t)return say('Enter a description');try{if(/%[0-9a-f]{2}/i.test(t))t=decodeURIComponent(t)}catch{return say('Invalid URL encoding')}
+remember();items=t.split('+').filter(s=>s.trim()).slice(0,12).flatMap(s=>parse(s,mix)).slice(0,128);selected=items.length-1;cuts=[];fused=false;encode();render()}
+const clips={triangle:'50% 0,100% 100%,0 100%',hexagon:'25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%',blade:'0 47%,12% 17%,52% 2%,96% 15%,100% 37%,70% 41%,37% 65%,12% 96%',diamond:'50% 0,100% 50%,50% 100%,0 50%',star:'50% 0,62% 35%,100% 38%,71% 60%,81% 100%,50% 77%,19% 100%,29% 60%,0 38%,38% 35%'}
+function style(o){
+let c=o.color,bg={Metal:'linear-gradient(137deg,#fff9 0%,transparent 24%,#0009 49%,#fff6 51%,transparent 68%,#000a),'+c,Matte:'linear-gradient(150deg,#fff3,#0005),'+c,Glass:'linear-gradient(125deg,#fff9,transparent 38%,#fff4 40%,#0004),'+c+'85',Neon:'radial-gradient(#fff,'+c+' 64%,#fff)'}[o.finish]
+return 'left:'+o.x/6+'%;top:'+o.y/5+'%;width:'+o.size/6+'%;transform:translate(-50%,-50%) rotate('+o.angle+'deg);background:'+bg+';opacity:'+o.opacity/100+';'+(clips[o.type]?'clip-path:polygon('+clips[o.type]+');':'border-radius:'+(o.type==='square'?8:50)+'%;')+(o.type==='ring'?'mask:radial-gradient(transparent 51%,black 52%);':'')+(o.finish==='Neon'?'box-shadow:0 0 22px '+c+';':'')}
+function paint(){
+let mask=''
+if(cuts.length){let canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1000;let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillRect(0,0,600,500);ctx.globalCompositeOperation='destination-out';ctx.lineCap=ctx.lineJoin='round'
+for(let s of cuts){ctx.lineWidth=s.width;ctx.beginPath();for(let [x,y] of s.points)ctx.lineTo(x,y);ctx.lineTo(s.points.at(-1)[0]+.01,s.points.at(-1)[1]);ctx.stroke()}
+mask='mask:url('+canvas.toDataURL()+') center/100% 100% no-repeat;'}
+cssText='.forge{position:relative;width:100%;aspect-ratio:6/5;overflow:hidden;isolation:isolate;'+mask+'}\n.forge i{position:absolute;aspect-ratio:1;box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -4px 10px #0004;}\n'+items.map((o,i)=>'.forge .piece'+i+'{'+style(o)+'}').join('\n')
+markup='<div class="forge">'+items.map((o,i)=>'\n  <i class="piece'+i+'" data-id="'+i+'"></i>').join('')+'\n</div>'
+$('rules').textContent=cssText;$('view').innerHTML=markup;$('preview').innerHTML=markup;$('source').value=markup+'\n<style>\n'+cssText+'\n</style>'}
+function render(){
+paint();let o=items[selected];$('layers').innerHTML=items.map((p,i)=>'<button class="wide '+(i===selected?'active':'')+'" data-id="'+i+'"><i style="background:'+p.color+'"></i>'+String(i+1).padStart(2,'0')+'　'+p.type+'</button>').reverse().join('')
+$('count').textContent=items.length;$('mold').textContent=fused?'Separate layers':'Mold together';say(fused?'Molded · drag as one':o?'Layer '+(selected+1)+' / '+o.type:'Choose geometry')
+for(let k of ['color','finish',...Object.keys(props)]){$(k).disabled=!o;if(o)$(k).value=o[k];if(props[k])$(k+'Out').textContent=o?o[k]:'–'}
+$('undo').disabled=!historyStack.length}
+document.head.appendChild(document.createElement('style')).id='rules'
+$('cut').innerHTML='<div id=preview></div><span id=spark>✷</span>'
+$('finish').innerHTML=finishes.map(f=>'<option>'+f+'</option>').join('')
+$('props').innerHTML=Object.entries(props).map(([k,[min,max]])=>'<label>'+k.toUpperCase()+'<output id="'+k+'Out"></output><input id="'+k+'" type=range min="'+min+'" max="'+max+'"></label>').join('')
+for(let k of ['color','finish',...Object.keys(props)]){
+let el=$(k);el.onpointerdown=remember;el.onkeydown=remember;el.oninput=()=>{let v=props[k]?+el.value:el.value;if(fused&&['x','y'].includes(k))move(k,v-items[selected][k]);else items[selected][k]=v;render()}}
+types.forEach((t,i)=>{let b=document.createElement('button');b.innerHTML='<span class=glyph>'+['●','■','▲','⬢','★','◎','◢','◆'][i]+'</span>'+t;$('library').append(b);b.onclick=()=>{if(items.length>=128)return say('128 layer limit');remember();items.push(defaults(t,$('color').value));selected=items.length-1;fused=false;render()}})
+for(let ex of ['Random tool','24 cyan rings, spiral','Gold star grid array[16]','Neon red sine loop(22)','Silver hexagon + blue ring size=170','Copper turbine 18 blades rotate(24deg)']){let b=document.createElement('button');b.textContent=ex;b.className='wide';b.style.fontSize='12px';b.onclick=()=>{$('q').value=ex;generate()};$('examples').append(b)}
+$('form').onsubmit=e=>{e.preventDefault();generate()};on('random',()=>generate(true))
+on('layers',e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.id;render()}})
+on('undo',()=>{if(historyStack.length)restore(JSON.parse(historyStack.pop()))})
+on('mold',()=>{if(items.length<2)return say('Add another shape');remember();fused=!fused;render()})
+on('clear',()=>{remember();items=[];cuts=[];selected=-1;fused=false;render()})
+on('del',()=>{if(selected<0)return;remember();items.splice(selected,1);selected=items.length-1;if(items.length<2)fused=false;render()})
+on('copy',()=>{if(selected<0||items.length>=128)return;remember();let o=items[selected];items.push({...o,x:Math.min(600,o.x+25)});selected=items.length-1;fused=false;render()})
+function move(k,d){let group=fused?items:[items[selected]],p=group.map(o=>o[k]);d=clamp(d,-Math.min(...p),props[k][1]-Math.max(...p));group.forEach(o=>o[k]+=d)}
+on('center',()=>{if(selected<0)return;remember();for(let k of ['x','y']){let p=(fused?items:[items[selected]]).map(o=>o[k]);move(k,Math.round((props[k][1]-Math.max(...p)-Math.min(...p))/2))}render()})
+function pos(el,e){let r=el.getBoundingClientRect();return [Math.round((e.clientX-r.left)*600/r.width),Math.round((e.clientY-r.top)*500/r.height)]}
+let view=$('view'),cut=$('cut')
+view.onpointerdown=e=>{if(e.target.dataset.id==null)return;remember();selected=+e.target.dataset.id;drag=pos(view,e);view.setPointerCapture(e.pointerId);render()}
+view.onpointermove=e=>{if(!drag)return;let p=pos(view,e);move('x',p[0]-drag[0]);move('y',p[1]-drag[1]);drag=p;paint()}
+view.onlostpointercapture=()=>{drag=null;render()}
+$('brush').oninput=()=>$('widthOut').value=$('brush').value
+cut.onpointerdown=e=>{remember();stroke={width:+$('brush').value,points:[]};cuts.push(stroke);cut.setPointerCapture(e.pointerId);cut.onpointermove(e)}
+cut.onpointermove=e=>{let [x,y]=pos(cut,e),s=$('spark');s.style.left=x/6+'%';s.style.top=y/5+'%';if(!stroke)return
+stroke.points.push([x,y]);paint()
+for(let i=0;i<3;i++){let b=document.createElement('i');b.className='ember';b.style.left=s.style.left;b.style.top=s.style.top;cut.append(b);b.animate([{transform:'rotate('+Math.random()*360+'deg) translateY(0)'},{transform:'rotate('+Math.random()*360+'deg) translateY(32px)',opacity:0}],260).onfinish=()=>b.remove()}}
+cut.onlostpointercapture=()=>{stroke=null;render();say('Cut applied')}
+on('heal',()=>{remember();cuts=[];render()})
+function encode(){let v=$('q').value;$('wire').value=$('encoding').selectedIndex?btoa(Array.from(new TextEncoder().encode(v),n=>String.fromCharCode(n)).join('')):encodeURIComponent(v)}
+on('encode',encode);$('encoding').onchange=encode
+on('decode',()=>{try{let v=$('wire').value.trim();$('q').value=$('encoding').selectedIndex?new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(v),c=>c.charCodeAt(0))):decodeURIComponent(v);say('Decoded · press Generate')}catch{say('Check encoding and text')}})
+function download(ext,data,mime){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download='Encodex-Object.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+on('save',()=>{try{download('material',bundle(),'application/json')}catch(e){say(e.message)}})
+on('export',()=>download('html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Encodex Object</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121418}main{width:min(100vw,120vh)}'+cssText+'</style><main>'+markup+'</main>','text/html'))
+on('css',()=>download('css',cssText,'text/css'))
+on('openFile',()=>$('file').click())
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value=''
+try{let s=JSON.parse(await f.text());verify(s)
+remember();restore(s);setLab(s.simulation?.inputs);simulate();say('Material opened')}catch{say('Invalid Encodex material file')}}
+function verify(s){if(s.version!==1||!Array.isArray(s.items)||s.items.length>128||!Number.isInteger(s.selected)||s.selected<(s.items.length?0:-1)||s.selected>=s.items.length||typeof s.fused!=='boolean'||!s.items.every(o=>types.includes(o.type)&&finishes.includes(o.finish)&&typeof o.color==='string'&&/^#[a-f0-9]{6}$/i.test(o.color)&&Object.entries(props).every(([k,[a,b]])=>Number.isFinite(o[k])&&o[k]>=a&&o[k]<=b))||!s.cuts.every(c=>Number.isFinite(c.width)&&c.width>=3&&c.width<=80&&c.points.length&&c.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))))throw Error('Invalid layer or cut data.')}
+
+let torchOn=true
+on('toggleTorch',()=>{torchOn=!torchOn;hideAim();$('toggleTorch').textContent='Spark pointer · '+(torchOn?'on':'off');$('toggleTorch').setAttribute('aria-pressed',torchOn);document.documentElement.classList.toggle('standard',!torchOn)})
+const aim=e=>{if(!torchOn)return;if(e.pointerType==='touch')return;document.documentElement.classList.add('aim');$('torch').style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'}
+function hideAim(){document.documentElement.classList.remove('aim')}
+document.addEventListener('pointermove',aim,true)
+document.addEventListener('pointerdown',e=>{if(!torchOn)return;
+if(e.pointerType==='touch'){$('torch').style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';document.documentElement.classList.add('aim')}else aim(e)
+let g=$('flare');g.getAnimations().forEach(a=>a.cancel())
+let lit={transform:'scale(1.5)',filter:'drop-shadow(0 0 5px white) drop-shadow(0 0 7px orange)',stroke:'#fff'}
+g.animate(matchMedia('(prefers-reduced-motion: reduce)').matches?[{stroke:'white'},{stroke:'#ffac59'}]:[lit,{opacity:.35},lit,{opacity:1,transform:'scale(1)'}],{duration:260})
+},true)
+document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(hideAim,260)},true)
+document.documentElement.addEventListener('pointerleave',hideAim)
+window.addEventListener('blur',hideAim)
+const report=t=>$('report').textContent=t,utf=s=>new TextEncoder().encode(s)
+function pack(s){let v='',b=utf(s);for(let i=0;i<b.length;i+=8192)v+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(v)}
+function unpack(s){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}
+function pattern(bytes){
+if(!bytes.length)throw Error('Choose a nonempty file.')
+let seed=17
+for(let b of bytes)seed=(Math.imul(seed,31)+b)>>>0
+function rand(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+let n=9+rand(27),phase=rand(360),t=rand(8),hue=rand(0xffffff),finish=finishes[rand(4)]
+return Array.from({length:n},(_,i)=>{
+let a=i*2.39996+phase,r=Math.sqrt(i/n)*202
+return {...defaults(types[(t+rand(3))%8],'#'+((hue+rand(0x303030))%16777216).toString(16).padStart(6,'0')),x:Math.round(300+r*Math.cos(a)),y:Math.round(250+r*Math.sin(a)),size:32+rand(70),angle:rand(360),finish}
+})}
+function compile(o){
+if(typeof o==='string')return parse(o,false)
+let t=String(o.type??o.shape??'').toLowerCase(),color=String(o.color??'copper').toLowerCase(),layout=String(o.layout??'radial').toLowerCase(),finish=finishes.find(f=>f.toLowerCase()===String(o.finish??'metal').toLowerCase())
+if(Object.hasOwn(colors,color))color=colors[color]
+if(!types.includes(t)||!/^#[0-9a-f]{6}$/.test(color)||!finish||!['radial','grid','spiral','fibonacci','sine','cos','random'].includes(layout))throw Error('Check shape, color, layout and finish.')
+function val(k,d,min,max){let n=Number(o[k]??d);if(!Number.isFinite(n))throw Error('Invalid '+k);return clamp(Math.round(n),min,max)}
+let n=val('count',1,1,64),r=val('radius',150,0,220),angle=val('angle',0,-360,360),x=val('x',300,0,600),y=val('y',250,0,500)
+return parse([n,t,layout,'radius='+r,'rotate('+angle+'deg)',color,finish].join(' '),false).map(p=>({...p,x:clamp(p.x+x-300,0,600),y:clamp(p.y+y-250,0,500),size:val('size',p.size,10,450),opacity:val('opacity',100,5,100)}))}
+function readRecipe(raw,mode){
+let s=raw.trim()
+if(!s)throw Error('Enter a recipe first.')
+if(mode==='bytes')return {items:pattern(utf(raw))}
+if(mode==='auto'&&/^[A-Za-z0-9+/\s]+={0,2}$/.test(s)&&s.length>=8){try{let decoded=unpack(s);if(/^(?:\{|\[|shape=|type=)|circle|star|ring|blade|triangle|square|diamond|hexagon|turbine/i.test(decoded))s=decoded}catch{}}
+if(mode==='b64'||/^data:.*;base64,/i.test(s))s=unpack(s.replace(/^data:.*;base64,/i,'')).trim()
+if((mode==='url'||mode==='auto')&&!/^[\[{]/.test(s)&&!/^(\?|https?:|[a-z]+=)/i.test(s))s=decodeURIComponent(s)
+if(/^(\?|https?:|(?:type|shape|count|color|layout|size|x|y|angle|finish|radius|opacity|prompt)=)/i.test(s)){
+let q=Object.fromEntries(new URLSearchParams(s.includes('?')?s.slice(s.indexOf('?')+1):s));s=q.prompt??JSON.stringify(q)}
+if(!/^[\[{]/.test(s)){
+if(!/circle|sphere|triangle|square|cube|hexagon|ring|blade|star|diamond|turbine|wrench|tool|hammer|drill|grid|spiral|sine|fibonacci/i.test(s))throw Error('Unknown description. Try Map text to shapes or choose Base64.')
+return {items:s.split('+').slice(0,12).flatMap(v=>parse(v,false))}}
+let data=JSON.parse(s)
+if(data.version===1&&data.items){verify(data);return data}
+let list=Array.isArray(data)?data:data.elements??data.objects??[data]
+if(!Array.isArray(list)||list.length>128)throw Error('Expected up to 128 elements.')
+return {items:list.flatMap(compile),simulation:data.simulation}}
+function applyData(s,add=false){
+if(!s.items.length&&!s.version)throw Error('No elements found.')
+let result=add?[...items,...s.items]:s.items
+if(result.length>128)throw Error('Too many layers. Reduce counts to fit 128.')
+let next={version:1,items:result,cuts:add?cuts:s.cuts??[],selected:add?result.length-1:s.selected??result.length-1,fused:add?false:s.fused??false}
+verify(next);remember();restore(next);if(!add)setLab(s.simulation?.inputs);simulate();report((add?'Added ':'Generated ')+s.items.length+' layers · '+new Set(s.items.map(o=>o.type)).size+' shape types · '+next.cuts.length+' cuts')}
+function runIO(add=false,mode=$('mode').value){try{applyData(readRecipe($('recipe').value,mode),add)}catch(e){report('Input error · '+e.message)}}
+on('build',()=>runIO());on('append',()=>runIO(true));on('mapData',()=>runIO(false,'bytes'))
+on('fromWire',()=>{$('recipe').value=$('wire').value;$('mode').value=$('encoding').selectedIndex?'b64':'url';runIO()})
+on('example',()=>{$('mode').value='auto';$('recipe').value=JSON.stringify({elements:[{shape:'diamond',count:24,radius:170,size:85,color:'teal',finish:'Glass'},{shape:'blade',count:12,radius:85,size:108,color:'gold'},{shape:'ring',size:115,color:'silver'},{shape:'star',size:70,color:'orange',finish:'Neon'}]},null,2);runIO()})
+on('choose',()=>$('inputFile').click())
+$('inputFile').onchange=async e=>{
+let file=e.target.files[0];if(!file)return;e.target.value=''
+try{let mode=$('mode').value
+if(mode==='auto')mode=/\.(b64|base64)$/i.test(file.name)?'b64':/\.(json|material|txt|url|uri|html|css|xml|csv)$/i.test(file.name)||file.type.startsWith('text/')?'auto':'bytes'
+if(mode==='bytes'){
+let obj=pattern(new Uint8Array(await file.arrayBuffer()));$('recipe').value=JSON.stringify(obj);$('mode').value='auto';applyData({items:obj})
+}else{$('recipe').value=await file.text();runIO(false,mode)}
+report(file.name+' · '+$('report').textContent)
+}catch(err){report(err.message)}}
+on('output',()=>{let n=$('outType').selectedIndex,s;try{s=bundle()}catch(e){report(e.message);return}download(['json','url.txt','b64'][n],[s,encodeURIComponent(s),pack(s)][n],n?'text/plain':'application/json');report('Exported '+items.length+' layers · '+cuts.length+' cuts')})
+
+const density={ABS:1.04,TPE:.89,HDPE:.953,Aluminum:2.7},fields=['purpose','baseMat','faceMat','method','boundary','depthA','depthB','spanMM','offsetMM']
+const lab=$('lab')
+for(let el of lab.querySelectorAll('a')){el.target='_blank';el.rel='noopener noreferrer'}
+for(let k of ['baseMat','faceMat'])$(k).innerHTML=Object.entries(density).map(([m,d])=>'<option value="'+m+'">'+m+' · '+d+' g/cm³</option>').join('')
+function choosePreset(){let [a,b,m]=[['ABS','TPE',0],['Aluminum','ABS',1],['ABS','HDPE',2]][$('purpose').selectedIndex];$('baseMat').value=a;$('faceMat').value=b;$('method').selectedIndex=m}
+choosePreset()
+function splitMenu(v=$('boundary').value){
+$('boundary').innerHTML='<option value="0">Copy full silhouette onto base</option>'+items.slice(1).map((o,i)=>'<option value="'+(i+1)+'">B from layer '+(i+2)+' · '+o.type+' onward</option>').join('')
+$('boundary').value=String(Number(v)>0&&Number(v)<items.length?Math.floor(v):0)}
+function settings(){return Object.fromEntries(fields.map(k=>[k,$(k).value]))}
+function setLab(incoming={}){
+splitMenu(incoming?.boundary??$('boundary').value)
+for(let k of fields){let e=$(k),v=incoming?.[k];if(v==null)continue
+if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===String(v)))e.value=v}
+else if(Number.isFinite(+v)&&+v>=+e.min&&+v<=+e.max)e.value=String(+v)}}
+function sheet(parts){
+let c=document.createElement('canvas');c.width=600;c.height=500;let g=c.getContext('2d',{willReadFrequently:true})
+for(let p of parts){g.save();g.translate(p.x,p.y);g.rotate(p.angle*Math.PI/180);g.scale(p.size,p.size);g.translate(-.5,-.5);g.beginPath()
+if(clips[p.type]){for(let xy of clips[p.type].split(',')){let [x,y]=xy.split(' ').map(v=>parseFloat(v)/100);g.lineTo(x,y)}g.closePath()}
+else if(p.type==='square')g.roundRect(0,0,1,1,.08)
+else{g.arc(.5,.5,.5,0,2*Math.PI);if(p.type==='ring'){g.moveTo(.864,.5);g.arc(.5,.5,.364,0,2*Math.PI)}}
+g.fill('evenodd');g.restore()}
+g.globalCompositeOperation='destination-out';g.lineJoin=g.lineCap='round'
+for(let s of cuts){g.lineWidth=s.width;g.beginPath();for(let [x,y] of s.points)g.lineTo(x,y);let [x,y]=s.points.at(-1);g.lineTo(x+.01,y);g.stroke()}
+return g.getImageData(0,0,600,500).data}
+function measure(A,B,shift,pixels){
+let a=0,b=0,contact=0,shown=0
+for(let i=0;i<300000;i++){
+let j=i*4+3,x=i%600-shift,left=A[j]>=128,right=x>=0&&x<600&&B[j-shift*4]>=128
+a+=+left;b+=+(B[j]>=128);shown+=+right;contact+=+(left&&right)
+if(left||right)pixels.set(left?(right?[101,230,195,255]:[126,171,239,255]):[255,150,101,255],j-3)}
+return {a,b,contact,offscreen:b-shown}}
+function compute(v,counts){
+let {a,b,contact,offscreen}=counts,scale=v.spanMM/600,area=scale**2,A=v.baseMat,B=v.faceMat
+let baseVolume=a*area*v.depthA/1000,faceVolume=b*area*v.depthB/1000
+let advice=[]
+if(!contact)advice.push('No contact detected. Move the face toward the base or change the layer split.')
+if(offscreen)advice.push('Part of the face is outside the preview. Its full mass is included.')
+if(b>contact&&contact)advice.push('Some of the face has no support directly below it. Review the overhang.')
+if(v.method.startsWith('Over')){
+if(B==='Aluminum')advice.push('The face is metal. Reverse the order for a polymer over a metal insert, or use a separate attachment.')
+else if(A==='TPE')advice.push('A flexible base can deform during molding. Review support tooling and material order.')
+else if(A==='Aluminum')advice.push('Consider a preformed metal insert with retention features. Check differential contraction and pullout on samples.')
+else if(A===B)advice.push('Consider one molded part with stepped thickness. Review wall transitions and sink marks.')
+else advice.push('Select a face grade approved for the exact base resin. Compare molded samples with and without retention grooves.')}
+else if(v.method==='Adhesive')advice.push('Check the adhesive data sheet for both surfaces and their coatings. Compare peel and shear on cured samples.')
+else advice.push('Model tabs, grooves or fasteners separately. Check clearance and retention after repeated assembly.')
+if([A,B].includes('HDPE'))advice.push('HDPE has low surface energy. Verify a polyethylene-specific bond or use positive mechanical retention.')
+if(v.purpose.startsWith('Soft'))advice.push(B==='TPE'?'Grip prototype: check comfort, wear and edge lifting after repeated handling.':'The face is rigid. Try TPE for a soft grip.')
+else if(v.purpose.startsWith('Metal'))advice.push(A==='Aluminum'?'Panel trim: inspect edge lift after temperature cycling.':'For a metal panel, select aluminum as the base.')
+else advice.push(v.method.startsWith('Mechanical')?'Liner: check fit after removal and reinsertion.':'A permanent joint may prevent liner replacement.')
+return {baseArea_mm2:a*area,faceArea_mm2:b*area,contact_mm2:contact*area,faceContact_pct:b?contact/b*100:0,baseVolume_cm3:baseVolume,faceVolume_cm3:faceVolume,mass_g:baseVolume*density[A]+faceVolume*density[B],shiftApplied_mm:Math.round(v.offsetMM/scale)*scale,advice}}
+function simulate(){
+splitMenu()
+for(let k of fields.slice(5)){let e=$(k);if(!e.value||!e.validity.valid){$('labStatus').textContent='Check '+e.parentElement.textContent+' and its allowed range.';$('metrics').textContent='';$('review').textContent='';$('mapLab').getContext('2d').clearRect(0,0,600,500);return null}}
+let v=settings(),n=+v.boundary,A=sheet(n?items.slice(0,n):items),B=n?sheet(items.slice(n)):A,g=$('mapLab').getContext('2d'),img=g.createImageData(600,500)
+let results=compute(v,measure(A,B,Math.round(v.offsetMM*600/v.spanMM),img.data))
+g.putImageData(img,0,0)
+$('metrics').innerHTML=[['Contact area',results.contact_mm2,'mm²'],['Face supported',results.faceContact_pct,'%'],['Combined mass',results.mass_g,'g'],['Solid volume',results.baseVolume_cm3+results.faceVolume_cm3,'cm³']].map(([l,x,u])=>'<small>'+l+'<b>'+x.toLocaleString('en-US',{maximumSignificantDigits:4})+' '+u+'</b></small>').join('')
+$('review').innerHTML='<b class=hot>'+v.baseMat+' → '+v.faceMat+'</b>'+results.advice.map(s=>'<p>'+s+'</p>').join('')
+$('labStatus').textContent=items.length?items.length+' layers · '+cuts.length+' cuts · '+(v.spanMM/600).toPrecision(3)+' mm per pixel':'Generate geometry in Forge first.'
+return results}
+function bundle(){let outputs=simulate();if(!outputs)throw Error('Check physical inputs in Material Lab.');return JSON.stringify({...JSON.parse(state()),simulation:{inputs:settings(),outputs,density_g_cm3:density,model:'Flat solid estimates, 600 by 500 samples. No strength prediction.'}})}
+function showLab(){splitMenu();lab.append($('torch'));lab.showModal();simulate()}
+on('launch',showLab);on('exitLab',()=>lab.close());lab.onclose=()=>document.body.append($('torch'))
+lab.addEventListener('change',e=>{if(e.target.id==='purpose')choosePreset();if(fields.includes(e.target.id))simulate()})
+on('runLab',simulate)
+on('labSave',()=>{$('outType').selectedIndex=$('labFormat').selectedIndex;$('output').click()})
+on('labLoad',()=>$('labFile').click())
+$('labFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value=''
+try{let data=readRecipe(await f.text(),/\.b64$/i.test(f.name)?'b64':'auto');applyData(data);simulate();$('labStatus').textContent='Recalculated · '+f.name}catch(err){$('labStatus').textContent=err.message}}
+splitMenu()
+
+on('gripSample',()=>{let sample={elements:[{type:'square',size:300,color:'onyx'},{type:'circle',size:242,color:'teal'}],simulation:{inputs:{purpose:'Soft grip on a housing',baseMat:'ABS',faceMat:'TPE',method:'Overmold / insert mold',depthA:'3',depthB:'1.5',spanMM:'150',offsetMM:'0',boundary:'1'}}};$('exchange').value=JSON.stringify(sample,null,2);$('readCode').click()})
+
+on('writeCode',()=>{try{let s=bundle();$('exchange').value=[s,encodeURIComponent(s),pack(s)][$('labFormat').selectedIndex]}catch(e){$('labStatus').textContent=e.message}})
+on('readCode',()=>{try{let data=readRecipe($('exchange').value,'auto');applyData(data);simulate()}catch(e){$('labStatus').textContent=e.message}})
+generate();historyStack=[];render()
+</script></html>
+
